@@ -1,0 +1,219 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F8D7E3;
+    color: #78354D;
+    font-family: system-ui, sans-serif;
+    overscroll-behavior: none;
+}
+
+.app {
+    width: 100%;
+    max-width: 450px;
+    padding: 24px;
+    text-align: center;
+    overflow: hidden;
+    user-select: none;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: normal;
+    margin: 0 0 12px;
+}
+
+#counter {
+    color: #96566E;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Progress bar */
+
+.progress-track {
+    height: 4px;
+    width: 220px;
+    margin: 20px auto 40px;
+    background: #E9B6C8;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progress {
+    height: 100%;
+    width: 0;
+    background: #C76B8C;
+    transition: width 0.2s;
+}
+
+/* Card container */
+
+#stage {
+    height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Playing card */
+
+.card {
+    position: relative;
+    width: min(230px, 75vw);
+    aspect-ratio: 5 / 7;
+    background: #FFF9F6;
+    color: #222222;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px #78354D25;
+    cursor: pointer;
+    touch-action: none;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.card.red {
+    color: #BC3348;
+}
+
+/* Pink card back */
+
+.card.back {
+    background: #C76B8C;
+    border: 9px solid #FFF9F6;
+    color: #FFF9F6;
+}
+
+.pattern {
+    position: absolute;
+    inset: 6px;
+    border: 1px solid #F8D7E3;
+    border-radius: 6px;
+    background:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0 8px,
+            #FFFFFF25 8px 10px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 8px,
+            #FFFFFF25 8px 10px
+        );
+    display: grid;
+    place-items: center;
+}
+
+.medallion {
+    width: 80px;
+    height: 80px;
+    background: #C76B8C;
+    border: 3px double #FFF9F6;
+    transform: rotate(45deg);
+    display: grid;
+    place-items: center;
+}
+
+.medallion span {
+    transform: rotate(-45deg);
+    font-size: 36px;
+}
+
+/* Card face */
+
+.corner {
+    position: absolute;
+    top: 14px;
+    left: 15px;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    line-height: 1;
+    text-align: center;
+}
+
+.corner.bottom {
+    top: auto;
+    left: auto;
+    right: 15px;
+    bottom: 14px;
+    transform: rotate(180deg);
+}
+
+.center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 110px;
+}
+
+/* Instructions */
+
+#hint {
+    color: #96566E;
+    margin: 24px 0;
+    font-size: 14px;
+}
+
+/* Buttons */
+
+button {
+    padding: 12px 26px;
+    border: none;
+    border-radius: 30px;
+    background: #A94E70;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: #963F60;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+#discard {
+    background: transparent;
+    color: #78354D;
+    border: 1px solid #C76B8C;
+}
+
+#discard:hover {
+    background: #E9B6C8;
+}
+
+button[hidden] {
+    display: none;
+}
+
+/* End of deck */
+
+.finished {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: #78354D;
+}
+
+.finished span {
+    display: block;
+    font-size: 80px;
+    color: #C76B8C;
+    margin-bottom: 20px;
+}
+
+#discard {
+    display: none;
+}
